@@ -16,6 +16,7 @@ jobs:
         uses: lowlighter/metrics@latest
         with:
           filename: metrics-left.svg
+          extras_css: "svg { background: #0d1117; }"
           token: ${{ secrets.METRICS_TOKEN }}
           user: Norman7781
           template: classic
@@ -26,20 +27,20 @@ jobs:
           plugin_habits: yes
           plugin_habits_charts: yes
           plugin_habits_facts: no
-
-          plugin_topics: yes
-          plugin_topics_mode: icons
-          plugin_topics_limit: 0
+          plugin_habits_days: 30
+          plugin_habits_from: 1000
 
       - name: Right column
         uses: lowlighter/metrics@latest
         with:
           filename: metrics-right.svg
+          extras_css: "svg { background: #0d1117; }"
           token: ${{ secrets.METRICS_TOKEN }}
           user: Norman7781
           template: classic
           config_timezone: Asia/Bangkok
           base: ""
+          config_order: isocalendar, music, languages
 
           plugin_isocalendar: yes
           plugin_isocalendar_duration: half-year
@@ -50,7 +51,3 @@ jobs:
           plugin_music: yes
           plugin_music_playlist: https://embed.music.apple.com/th/playlist/coding-peace/pl.u-Ymb0vd5IgVdoXdv
           plugin_music_limit: 2
-
-          # Website scores: only if you have a live site
-          # plugin_pagespeed: yes
-          # plugin_pagespeed_url: https://your-site.com
