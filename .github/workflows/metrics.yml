@@ -1,0 +1,56 @@
+name: Metrics
+on:
+  schedule:
+    - cron: "0 0 * * *" # once a day
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  github-metrics:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Left column
+        uses: lowlighter/metrics@latest
+        with:
+          filename: metrics-left.svg
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: Norman7781
+          template: classic
+          config_timezone: Asia/Bangkok
+          base: header, activity, community, repositories
+          plugin_lines: yes
+
+          plugin_habits: yes
+          plugin_habits_charts: yes
+          plugin_habits_facts: no
+
+          plugin_topics: yes
+          plugin_topics_mode: icons
+          plugin_topics_limit: 0
+
+      - name: Right column
+        uses: lowlighter/metrics@latest
+        with:
+          filename: metrics-right.svg
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: Norman7781
+          template: classic
+          config_timezone: Asia/Bangkok
+          base: ""
+
+          plugin_isocalendar: yes
+          plugin_isocalendar_duration: half-year
+
+          plugin_languages: yes
+          plugin_languages_limit: 6
+
+          plugin_music: yes
+          plugin_music_playlist: https://embed.music.apple.com/th/playlist/coding-peace/pl.u-Ymb0vd5IgVdoXdv
+          plugin_music_limit: 2
+
+          # Website scores: only if you have a live site
+          # plugin_pagespeed: yes
+          # plugin_pagespeed_url: https://your-site.com
