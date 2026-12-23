@@ -16,7 +16,6 @@ jobs:
         uses: lowlighter/metrics@latest
         with:
           filename: metrics-left.svg
-          extras_css: "svg { background: #0d1117; }"
           token: ${{ secrets.METRICS_TOKEN }}
           user: Norman7781
           template: classic
@@ -34,7 +33,6 @@ jobs:
         uses: lowlighter/metrics@latest
         with:
           filename: metrics-right.svg
-          extras_css: "svg { background: #0d1117; }"
           token: ${{ secrets.METRICS_TOKEN }}
           user: Norman7781
           template: classic
